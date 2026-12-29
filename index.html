@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRAME / AI — Content Automation Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0c;--panel:#171715;--panel2:#23221f;--line:#33312c;--cream:#f2ebda;--muted:#aca595;--lime:#c9f24d;--d:"Bricolage Grotesque",Georgia,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:15px/1.5 Figtree,system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:inherit}:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+h1,h2,h3{font-family:var(--d);line-height:1.15;margin:0 0 10px}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.02em}h2{font-size:24px}h3{font-size:18px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line)}.brand{font:700 19px var(--d);background:none;border:0}.online{font-size:13px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1400px;margin:auto}
+aside{padding:20px 12px;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}.group{margin-bottom:18px}.group-label{font-size:12px;color:#8a8476;padding:0 12px 4px}
+.nav{display:flex;justify-content:space-between;width:100%;background:none;border:0;color:var(--muted);padding:8px 12px;border-radius:6px;text-align:left}.nav:hover{background:var(--panel2)}.nav.active{background:var(--cream);color:#111;font-weight:700}.count{background:var(--lime);color:#111;border-radius:20px;padding:0 8px;font-size:12px;font-weight:700}
+main{padding:32px clamp(14px,4vw,48px);min-width:0}.lead,.muted,.small{color:var(--muted)}.small{font-size:13px}.lead{margin:0 0 26px;max-width:60ch}
+.hero{margin-bottom:22px;max-width:65ch}.hero h2{display:none}.hero .tag{margin-right:6px}
+.btn{background:none;border:1px solid #58544a;border-radius:6px;padding:10px 16px;font-weight:500}.btn:hover{border-color:var(--cream)}.btn.primary{background:var(--cream);color:#111;border-color:var(--cream);font-weight:700}.btn:disabled{opacity:.35;cursor:not-allowed}
+.card,.item{background:var(--panel);border-radius:10px;padding:20px}.list{display:grid;gap:2px;margin-bottom:14px}.item{border-radius:4px;border:1px solid transparent}button.item{text-align:left;width:100%}button.item:hover,.item.sel{border-color:var(--cream)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.section-title{font:700 20px var(--d);margin:34px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-block:1px solid var(--line);margin:20px 0}.metric{padding:16px 0}.metric small{color:var(--muted)}.metric strong{display:block;font:700 34px var(--d)}.positive{font-size:13px;color:#b7cf9c}
+.tag,.chip{display:inline-block;font-size:12px;padding:3px 9px;border-radius:4px;background:var(--panel2)}.tag.ok{color:#bfdcae}.tag.warn{background:var(--lime);color:#111;font-weight:700}.tag.blue{color:#b7d5ea}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.score{font:700 30px var(--d)}.bar,.progress{height:4px;background:var(--line)}.bar i,.progress span{display:block;height:100%;background:var(--cream)}
+.now{background:var(--cream);color:#111;border-radius:14px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.now .btn{background:#111;color:var(--cream)}.now p{margin:0}
+.film{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(112px,1fr);gap:6px;overflow-x:auto;background:#000;padding:14px 10px;border-radius:8px;border-block:6px dotted #3d3a33}
+.frame{aspect-ratio:9/13;background:var(--panel2);border:0;border-radius:4px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;text-align:left}.frame:hover{background:var(--cream);color:#111}.frame strong{font:700 28px var(--d)}
+.time{display:flex;gap:3px;margin:16px 0}.time span{background:var(--cream);color:#111;padding:8px;border-radius:3px;font-size:12px;overflow:hidden;white-space:nowrap}
+.split{display:grid;grid-template-columns:minmax(200px,280px) 1fr;gap:22px;align-items:start}
+.poster{aspect-ratio:9/16;border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:#1f3a40;background:#b7dce0;text-align:center}.poster.orange{background:#efcda8;color:#49382f}.poster svg{width:100%}.subtitle{color:#fff;font-weight:800;font-size:19px;text-shadow:0 0 4px #000,2px 2px 0 #000}.subtitle em{color:var(--lime);font-style:normal}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,240px));gap:14px;margin-bottom:18px}
+.check{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}input[type=checkbox]{accent-color:var(--lime);width:18px;height:18px}.actions{display:flex;gap:8px;margin-top:18px}.field{background:var(--panel);border:1px solid var(--line);color:var(--cream);border-radius:6px;padding:9px}
+#notice{position:fixed;right:20px;bottom:20px;z-index:9}.notice{background:var(--cream);color:#111;padding:13px 18px;border-radius:8px;font-weight:700}
+.footer{margin-top:40px;font-size:12px;color:#8a8476}
+@media(max-width:800px){.layout{display:block}aside{display:flex;gap:4px;position:sticky;background:var(--bg);z-index:5;padding:8px;border-bottom:1px solid var(--line)}.group{display:flex;margin:0}.group-label,.agent{display:none}.nav{white-space:nowrap;gap:6px}.split{grid-template-columns:1fr}.poster{max-width:280px}}
+.link{background:none;border:0;text-align:left;padding:0}.now .field{background:#fff;color:#111}.film div.frame:hover{background:var(--panel2);color:inherit}input,select{color-scheme:dark}.now input{color-scheme:light}
+.tabs{display:inline-flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:18px;flex-wrap:wrap}
+.tab{background:none;border:0;color:var(--muted);padding:7px 12px;border-radius:7px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.tab:hover{color:var(--cream);background:var(--panel2)}.tab.active{background:var(--cream);color:#111;font-weight:700}
+.tab .badge{background:var(--panel2);color:var(--cream);border-radius:20px;padding:0 7px;font-size:12px;font-weight:700}.tab.active .badge{background:var(--lime);color:#111}
+.auto-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:20px}
+.auto-left{display:flex;align-items:center;gap:12px}
+.switch{position:relative;width:44px;height:24px;border-radius:24px;background:var(--line);border:0;padding:0;flex-shrink:0;transition:background .15s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--cream);transition:transform .15s}
+.switch.on{background:var(--lime)}.switch.on::after{transform:translateX(20px);background:#111}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px;gap:2px}
+.seg button{background:none;border:0;color:var(--muted);padding:6px 11px;border-radius:6px;font-size:13px}
+.seg button.active{background:var(--cream);color:#111;font-weight:700}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1050px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.vgrid{grid-template-columns:1fr}}
+.vcard{background:var(--panel);border:2px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s}
+.vcard:hover{border-color:#58544a}.vcard.sel{border-color:var(--lime)}
+.vthumb{position:relative;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;border:0;width:100%;padding:14px;background:#2a3538;color:#fff;overflow:hidden}
+.vthumb.t1{background:linear-gradient(160deg,#2c3e4c,#1b2429)}.vthumb.t2{background:linear-gradient(160deg,#4f3f33,#241c17)}.vthumb.t3{background:linear-gradient(160deg,#303a2d,#191f17)}.vthumb.t4{background:linear-gradient(160deg,#3a3048,#1d1724)}
+.vplay{width:46px;height:46px;border-radius:50%;background:rgba(13,13,12,.72);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid rgba(242,235,218,.25)}
+.vdur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.78);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px}
+.vstatus{position:absolute;left:8px;top:8px}
+.vwarn{position:absolute;left:8px;bottom:8px;background:var(--lime);color:#111;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px}
+.vbody{padding:12px;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:space-between}
+.vmeta{min-width:0}.vtitle{display:block;font-weight:700;font-size:14px;line-height:1.3;margin-bottom:2px;color:var(--cream);background:none;border:0;padding:0;text-align:left;width:100%}
+.vtitle:hover{text-decoration:underline}
+.vactions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn-ok,.btn-no{border-radius:7px;padding:7px 8px;font-size:13px;font-weight:700;border:1px solid transparent}
+.btn-ok{background:rgba(201,242,77,.14);color:var(--lime);border-color:rgba(201,242,77,.35)}.btn-ok:hover{background:var(--lime);color:#111}
+.btn-no{background:rgba(235,120,120,.12);color:#f3a3a3;border-color:rgba(235,120,120,.32)}.btn-no:hover{background:#d96b6b;color:#111}
+.btn-ok:disabled,.btn-no:disabled{opacity:.35;cursor:not-allowed}
+.pager{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:22px}
+.pager .btn{padding:7px 12px;font-size:13px}
+</style></head>
+<body><div class="app">
+<header class="top"><button class="brand" onclick="go('Visão geral')">FRAME / AI</button><span class="online">Protótipo com dados fictícios</span></header>
+<div class="layout"><aside id="sidebar"></aside><main><h1 id="title"></h1><section id="content"></section><div id="notice" role="status"></div><div class="footer">As ações desta versão são simuladas.</div></main></div></div>
+<script>
+const $=i=>document.getElementById(i),KEY='frameai2',UNIT=1.2,REDO=.15,NAV=['Início','Aprovar','Calendário','Ideias','Biblioteca','Analytics','Ajustes'];
+const LABEL={producing:'Produzindo',failed:'Falhou',review:'Para aprovar',approved:'Para autorizar',scheduled:'Agendado',published:'Publicado',rejected:'Arquivado'};
+const IDEAS=[['Por que o oceano é salgado?','Ciência',96,'Em alta','Baixa'],['O que aconteceria se a Terra parasse?','Espaço',92,'Crescendo','Média'],['Por que temos arrepios?','Corpo humano',87,'Em alta','Baixa'],['Como os antigos construíram pirâmides?','História',81,'Estável','Alta'],['Por que o céu é azul?','Ciência',79,'Estável','Alta'],['Como os polvos mudam de cor?','Natureza',78,'Crescendo','Baixa']];
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('sv')};
+const scenes=t=>[['Gancho',6,'Pergunta direta: '+t],['Contexto',9,'Apresenta o que a pessoa já conhece.'],['Desenvolvimento',13,'Mostra o processo passo a passo.'],['Explicação',15,'Responde com um exemplo visual.'],['Fechamento',10,'Resume em uma frase.']].map(x=>({n:x[0],s:x[1],text:x[2],v:1}));
+let S,page='Início',sel=null,q='',filter='Todos',skip=0,ok=false,nt,apTab='all',apPage=0,autoScope='new',apSel=null;
+const PAGE_SIZE=6;
+const dur=v=>{const s=v.sc.reduce((a,c)=>a+c.s,0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const mk=(t,cat,status,x={})=>({id:++S.seq,t,cat,status,pct:status==='producing'?0:100,sc:scenes(t),langs:[...S.cfg.langs],src:true,date:null,time:S.cfg.time,...x});
+function seed(){S={seq:0,spent:8.4,v:[],cfg:{langs:['PT-BR','EN','ES'],voice:'Natural feminina',style:'Vetorial pastel',time:'18:30',week:5,auto:false,pub:false,limit:60,ig:true,tt:false}};
+S.v=[mk(IDEAS[0][0],'Ciência','review'),mk(IDEAS[2][0],'Corpo humano','review',{src:false}),mk('A imensidão do universo','Espaço','published',{date:day(-1)}),mk('Como nascem os vulcões?','Natureza','failed',{pct:60})]}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.cfg)seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),by=st=>S.v.filter(v=>v.status===st),get=id=>S.v.find(v=>v.id===id),money=n=>'US$ '+n.toFixed(2).replace('.',',');
+const B=(label,fn,pri,dis)=>`<button class="btn ${pri?'primary':''}" onclick="${fn}" ${dis?'disabled':''}>${label}</button>`;
+function toast(m){$('notice').innerHTML=`<div class="notice">${esc(m)}</div>`;clearTimeout(nt);nt=setTimeout(()=>$('notice').innerHTML='',3500)}
+function go(p,id=null){page=p;sel=id;ok=false;render();scrollTo(0,0)}
+function done(m){save();render();if(m)toast(m)}
+function spend(n){if(S.spent+n>S.cfg.limit){toast('Limite mensal atingido. Aumente em Ajustes.');return false}S.spent+=n;return true}
+function create(t){t=(t||'').trim();const used=S.v.map(v=>v.t),i=IDEAS.find(x=>t?x[0]===t:!used.includes(x[0]));
+ if(!t&&!i){toast('As ideias acabaram. Digite um assunto.');return false}if(!spend(UNIT))return false;
+ const v=mk(t||i[0],i?i[1]:'Assunto livre','producing',{src:!!i});S.v.unshift(v);done('Vídeo em produção. Aviso quando precisar de você.');return true}
+function week(){let n=0;const have=S.v.filter(v=>['producing','review','approved','scheduled'].includes(v.status)).length;for(let k=have;k<S.cfg.week;k++){if(!create())break;n++}toast(n?n+' vídeos entraram em produção.':'Nada novo: a semana já está coberta ou faltam ideias/limite.')}
+function slot(){for(let n=1;;n++){if(!S.v.some(v=>v.date===day(n)&&v.status!=='published'&&v.status!=='rejected'))return day(n)}}
+const connected=()=>S.cfg.ig||S.cfg.tt;
+function approve(id){const v=get(id);if(!v||v.status!=='review')return;v.status='approved';v.date=v.date||slot();if(S.cfg.pub&&connected())v.status='scheduled'}
+function decide(id){const v=get(id);if(!v)return;if(!v.src&&!ok&&!confirm('Este vídeo está sem fonte confiável. Confirmar que você conferiu a informação antes de aprovar?'))return;approve(id);ok=false;done(v.status==='scheduled'?'Aprovado e agendado.':'Aprovado. Falta autorizar a publicação.')}
+function reject(id){const v=get(id);if(!v)return;v.status='rejected';done('Vídeo reprovado e arquivado.')}
+function setAuto(on){S.cfg.auto=on;if(on&&autoScope==='all'){let n=0;by('review').forEach(v=>{if(v.src){approve(v.id);n++}});return done(n?`Autoaprovar ligado: ${n} vídeo(s) pendente(s) aprovado(s).`:'Autoaprovar ligado.')}done(on?'Autoaprovar ligado para novos vídeos.':'Autoaprovar desligado.')}
+function setAutoScope(sc){autoScope=sc;if(S.cfg.auto&&sc==='all'){let n=0;by('review').forEach(v=>{if(v.src){approve(v.id);n++}});if(n)return done(`${n} vídeo(s) pendente(s) aprovado(s).`)}done('Regra de autoaprovação atualizada.')}
+function apPool(){const pending=by('review'),approved=S.v.filter(v=>['approved','scheduled','published'].includes(v.status)),rejected=by('rejected');return{all:[...pending,...approved,...rejected],pending,approved,rejected}}
+function tick(){let ch=false;by('producing').forEach(v=>{v.pct+=20;ch=true;if(v.pct>=100){v.pct=100;v.status='review';if(S.cfg.auto&&v.src)approve(v.id)}});if(ch){save();const el=document.activeElement;if(!el||!/INPUT|SELECT/.test(el.tagName))render()}}
+function retry(id){const v=get(id);if(!spend(REDO))return;v.status='producing';done('Retomando de onde parou.')}
+function redo(id,i){const v=get(id),el=$('fix'+i),t=el.value.trim();if(!t)return toast('Escreva o que mudar na cena.');if(!spend(REDO))return;v.sc[i].note=t;v.sc[i].v++;v.status='producing';v.pct=60;done('Refazendo só a cena '+(i+1)+'.')}
+function authorize(id){if(!connected())return toast('Conecte uma conta em Ajustes.');(id?[get(id)]:by('approved')).forEach(v=>v.status='scheduled');done('Publicação autorizada.')}
+function when(id,k,val){if(!val)return;const v=get(id);if(k==='date'&&val<day(0))return done('Escolha hoje ou uma data futura.');v[k]=val;done('Horário atualizado.')}
+function set(id,st,m){get(id).status=st;done(m)}
+function cfg(k,val){S.cfg[k]=val;done('Salvo.')}
+function lang(l,on){const a=S.cfg.langs.filter(x=>x!==l);if(on)a.push(l);if(!a.length)return done('Mantenha ao menos um idioma.');cfg('langs',a)}
+function item(v,extra=''){return `<div class="item row"><button class="link" onclick="go('Vídeo',${v.id})"><b>${esc(v.t)}</b><br><span class="small">${esc(v.cat)}${v.status==='producing'?', '+v.pct+'%':''}</span></button><span class="row">${extra}<span class="tag ${v.status==='review'||v.status==='failed'?'warn':v.status==='published'?'ok':'blue'}">${LABEL[v.status]}</span></span></div>`}
+const list=(a,empty,fn)=>a.length?`<div class="list">${a.map(v=>item(v,fn?fn(v):'')).join('')}</div>`:`<p class="muted">${empty}</p>`;
+const poster=v=>`<div class="poster"><h2>${esc(v.t)}</h2><div style="font-size:48px">▶</div><div class="subtitle">Prévia <em>ilustrativa</em></div></div>`;
+const source=v=>v.src?'<p class="small">Fonte: referência fictícia de demonstração.</p>':'<p><span class="tag warn">Sem fonte confiável</span> Confira a explicação antes de publicar.</p>';
+const views={
+'Início'(){const r=by('review').length,a=by('approved').length,f=by('failed').length;
+ const todo=[r&&[r+' para aprovar','Aprovar'],a&&[a+' para autorizar','Calendário'],f&&[f+' com falha','Biblioteca'],!S.cfg.tt&&['TikTok desconectado','Ajustes'],!S.cfg.ig&&['Instagram desconectado','Ajustes']].filter(Boolean);
+ return `<div class="now"><div><h2>Criar vídeo</h2><p>Deixe em branco e a IA escolhe o melhor tema.<br>Cerca de 4 min e ${money(UNIT)} (estimativa fictícia).</p></div><form onsubmit="event.preventDefault();create($('subj').value)"><input id="subj" class="field" aria-label="Assunto, opcional" placeholder="Assunto (opcional)"> <button class="btn">Criar vídeo</button></form></div>
+ <div class="section-title">Resumo de hoje</div><div class="chips">${todo.map(x=>B(x[0],`go('${x[1]}')`)).join('')||'<span class="muted">Nada depende de você agora.</span>'}</div>
+ <div class="section-title">Em produção</div>${list(by('producing'),'Nenhum vídeo sendo produzido.')}
+ <p class="small">Gasto no mês: ${money(S.spent)} de ${money(S.cfg.limit)}</p><div class="progress"><span style="width:${Math.min(100,S.spent/S.cfg.limit*100)}%"></span></div><div class="actions">${B('Produzir a semana ('+S.cfg.week+' vídeos)','week()')}</div>`},
+'Aprovar'(){const p=apPool(),tabs=[['all','Todos',p.all.length],['pending','Pendentes',p.pending.length],['approved','Aprovados',p.approved.length],['rejected','Reprovados',p.rejected.length]];
+ const pool=p[apTab]||p.all,pages=Math.max(1,Math.ceil(pool.length/PAGE_SIZE));if(apPage>=pages)apPage=pages-1;if(apPage<0)apPage=0;
+ const slice=pool.slice(apPage*PAGE_SIZE,(apPage+1)*PAGE_SIZE);if(!apSel||!slice.some(v=>v.id===apSel))apSel=slice[0]?.id||null;
+ return `<div class="tabs" role="tablist">${tabs.map(t=>`<button class="tab ${apTab===t[0]?'active':''}" onclick="apTab='${t[0]}';apPage=0;render()">${t[1]} <span class="badge">${t[2]}</span></button>`).join('')}</div>
+ <div class="auto-bar"><div class="auto-left"><button class="switch ${S.cfg.auto?'on':''}" role="switch" aria-checked="${S.cfg.auto}" aria-label="Autoaprovar" onclick="setAuto(!S.cfg.auto)"></button><div><b>Autoaprovar</b><br><span class="small">${S.cfg.auto?'Ligado. Os próximos vídeos com fonte entram aprovados.':'Desligado. Todos os vídeos passam pela sua revisão.'}</span></div></div>
+ <div class="seg"><button class="${autoScope==='new'?'active':''}" onclick="setAutoScope('new')">Só vídeos novos</button><button class="${autoScope==='all'?'active':''}" onclick="setAutoScope('all')">Novos e pendentes (${p.pending.length})</button></div></div>
+ ${slice.length?`<div class="vgrid">${slice.map((v,i)=>{const isRev=v.status==='review',tone='t'+((v.id%4)+1),tagCls=v.status==='review'?'warn':v.status==='published'?'ok':'blue';
+  return `<article class="vcard ${apSel===v.id?'sel':''}" onclick="apSel=${v.id};render()">
+  <button class="vthumb ${tone}" aria-label="Abrir vídeo ${esc(v.t)}" onclick="event.stopPropagation();go('Vídeo',${v.id})"><span class="vstatus tag ${tagCls}">${LABEL[v.status]}</span><span class="vplay">▶</span>${v.src?'':'<span class="vwarn">Sem fonte</span>'}<span class="vdur">${dur(v)}</span></button>
+  <div class="vbody"><div class="vmeta"><button class="vtitle" onclick="event.stopPropagation();go('Vídeo',${v.id})">${esc(v.t)}</button><span class="small">${esc(v.cat)}</span></div>
+  <div class="vactions">${isRev?`<button class="btn-ok" onclick="event.stopPropagation();decide(${v.id})">✓ Aprovar</button><button class="btn-no" onclick="event.stopPropagation();reject(${v.id})">✕ Reprovar</button>`:v.status==='rejected'?`<button class="btn-ok" style="grid-column:span 2" onclick="event.stopPropagation();set(${v.id},'review','Restaurado para aprovação.')">↺ Restaurar</button>`:`<button class="btn-ok" style="grid-column:span 2" onclick="event.stopPropagation();go('Vídeo',${v.id})">Ver detalhes</button>`}</div></div></article>`}).join('')}</div>
+ <div class="pager">${B('‹ Anterior','apPage--;render()',0,apPage===0)}<span class="small">Página ${apPage+1} de ${pages}</span>${B('Próxima ›','apPage++;render()',0,apPage>=pages-1)}</div>`:`<p class="lead">Nenhum vídeo nesta aba.</p>${B('Ver todos',"apTab='all';apPage=0;render()",1)}`}
+ <p class="small" style="margin-top:14px">Atalhos no card selecionado: A aprova, J abre ajustes de cena, P seleciona o próximo.</p>`},
+'Vídeo'(){const v=get(sel);if(!v)return B('Voltar',"go('Biblioteca')");const lock=['producing','published','rejected'].includes(v.status);
+ return `<p><span class="tag">${LABEL[v.status]}</span></p><h2>${esc(v.t)}</h2>${v.status==='producing'?`<div class="progress"><span style="width:${v.pct}%"></span></div>`:''}${source(v)}<div class="time">${v.sc.map(c=>`<span style="flex:${c.s}">${c.s}s ${c.n}</span>`).join('')}</div>
+ <div class="list">${v.sc.map((c,i)=>`<div class="item"><b>Cena ${i+1}: ${c.n}</b> <span class="small">versão ${c.v}</span><p class="muted">${esc(c.text)}${c.note?'<br>Ajuste pedido: '+esc(c.note):''}</p>${lock?'':`<div class="row"><input id="fix${i}" class="field" style="flex:1" aria-label="Ajuste da cena ${i+1}" placeholder="Ex.: encurte a narração">${B('Refazer cena',`redo(${v.id},${i})`)}</div>`}</div>`).join('')}</div><p class="small">Refazer uma cena: ${money(REDO)}. O vídeo volta para aprovação.</p>
+ <div class="section-title">Versões por idioma</div><div class="grid">${v.langs.map(l=>`<div class="metric"><b>${l}</b><br><span class="small">${v.status==='producing'?'Adaptando':v.status==='failed'?'Parada':'Pronta'}: narração, legendas e descrição</span></div>`).join('')}</div>
+ <div class="actions">${v.status==='review'?B('Ir para aprovação',`skip=by('review').findIndex(x=>x.id===${v.id});go('Aprovar')`,1):''}${v.status==='failed'?B('Tentar novamente',`retry(${v.id})`,1):''}${v.status==='rejected'?B('Restaurar',`set(${v.id},'review','Restaurado para aprovação.')`):v.status!=='published'?B('Arquivar',`set(${v.id},'rejected','Arquivado. Dá para restaurar.')`):''}</div>`},
+'Calendário'(){const n=by('approved').length,c=by('scheduled');
+ const edit=v=>`<input type="date" class="field" aria-label="Data" min="${day(0)}" value="${v.date}" onchange="when(${v.id},'date',this.value)"><input type="time" class="field" aria-label="Hora" value="${v.time}" onchange="when(${v.id},'time',this.value)">`;
+ return `<p class="lead">Horários sugeridos sozinhos. Mude só se quiser.</p><div class="film">${[0,1,2,3,4,5,6].map(i=>{const d=day(i),x=S.v.filter(v=>v.date===d&&['approved','scheduled','published'].includes(v.status));return `<div class="frame"><b>${new Date(d+'T12:00').toLocaleDateString('pt-BR',{weekday:'short',day:'numeric'})}</b><span class="small">${x.map(v=>esc(v.time+' '+v.t)).join('<br>')||'Livre'}</span></div>`}).join('')}</div>
+ <div class="section-title">Para autorizar</div>${list(by('approved'),'Nada aguardando autorização.',v=>edit(v)+B('Autorizar',`authorize(${v.id})`))}${n>1?B('Autorizar todos','authorize()',1):''}
+ <div class="section-title">Agendados</div>${list(c,'Nada agendado.',v=>edit(v)+B('Cancelar',`set(${v.id},'approved','Agendamento cancelado.')`)+B('Simular publicação',`set(${v.id},'published','Publicado (simulação).')`))}`},
+'Ideias'(){return `<p class="lead">Ordenadas por potencial. Um clique produz.</p><div class="list">${IDEAS.map((x,i)=>{const has=S.v.some(v=>v.t===x[0]);return `<div class="item row"><span><b>${x[0]}</b><br><span class="small">${x[1]}, ${x[3].toLowerCase()}, saturação ${x[4].toLowerCase()}</span></span><span class="row"><span class="score">${x[2]}</span>${B(has?'Já criado':'Criar vídeo',`create(IDEAS[${i}][0])`,0,has)}</span></div>`}).join('')}</div>`},
+'Biblioteca'(){const a=S.v.filter(v=>(filter==='Todos'||LABEL[v.status]===filter)&&v.t.toLowerCase().includes(q.toLowerCase()));
+ return `<div class="row"><input class="field" id="q" aria-label="Buscar" placeholder="Buscar e apertar Enter" value="${esc(q)}" onchange="q=this.value;render()"><select class="field" aria-label="Status" onchange="filter=this.value;render()">${['Todos',...Object.values(LABEL)].map(x=>`<option ${x===filter?'selected':''}>${x}</option>`).join('')}</select></div><br>${list(a,'Nenhum vídeo com esse filtro.')}`},
+'Analytics'(){return `<p class="lead">Números fictícios, sem ligação com contas reais.</p><div class="grid">${[['Visualizações','486,2 mil'],['Curtidas','32,8 mil'],['Comentários','2.140'],['Compartilhamentos','8.420'],['Salvamentos','5.310'],['Retenção média','71,4%'],['Tempo médio','38 s']].map(x=>`<div class="metric"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join('')}</div>${[['Instagram Reels',58],['TikTok',42],['PT-BR',61],['EN',27],['ES',12]].map(x=>`<p class="row"><span>${x[0]}</span><span>${x[1]}% das visualizações</span></p><div class="bar"><i style="width:${x[1]}%"></i></div>`).join('')}<p>Sugestão: perguntas diretas de ciência retêm mais nesta amostra.</p>${B('Ver ideias',"go('Ideias')",1)}`},
+'Ajustes'(){const c=S.cfg,chk=(k,t)=>`<label class="check"><input type="checkbox" ${c[k]?'checked':''} onchange="cfg('${k}',this.checked)">${t}</label>`;
+ const opt=(k,t,o)=>`<label class="check row">${t}<select class="field" onchange="cfg('${k}',this.value)">${o.map(x=>`<option ${x==c[k]?'selected':''}>${x}</option>`).join('')}</select></label>`;
+ const num=(k,t,min)=>`<label class="check row">${t}<input type="number" class="field" min="${min}" value="${c[k]}" onchange="cfg('${k}',Math.max(${min},+this.value||${min}))"></label>`;
+ return `<p class="lead">Já vem pronto. Altere só o que quiser; salva sozinho.</p><h3>Canal</h3>${opt('voice','Voz',['Natural feminina','Natural masculina','Neutra'])}${opt('style','Estilo',['Vetorial pastel','Vetorial vibrante'])}${['PT-BR','EN','ES'].map(l=>`<label class="check"><input type="checkbox" ${c.langs.includes(l)?'checked':''} onchange="lang('${l}',this.checked)">${l}</label>`).join('')}
+ <div class="section-title">Contas (conexão simulada)</div>${chk('ig','Instagram conectado')}${chk('tt','TikTok conectado')}
+ <div class="section-title">Piloto automático</div>${num('week','Vídeos por semana',1)}<label class="check row">Horário padrão<input type="time" class="field" value="${c.time}" onchange="this.value&&cfg('time',this.value)"></label>${chk('auto','Aprovar sozinho quando houver fonte e nenhum alerta')}${chk('pub','Autorizar publicação ao aprovar')}${num('limit','Limite mensal (US$)',0)}<div class="actions">${B('Restaurar dados de demonstração','seed();done(\'Demonstração reiniciada.\')')}</div>`}};
+function render(){const h=page==='Vídeo'?'Biblioteca':page;$('sidebar').innerHTML=`<div class="group">${NAV.map(x=>`<button class="nav ${h===x?'active':''}" onclick="go('${x}')">${x}${x==='Aprovar'&&by('review').length?`<span class="count">${by('review').length}</span>`:''}</button>`).join('')}</div>`;$('title').textContent=page;$('content').innerHTML=views[page]()}
+document.addEventListener('keydown',e=>{if(page!=='Aprovar'||e.ctrlKey||e.metaKey||e.altKey||e.repeat||/INPUT|SELECT/.test(e.target.tagName))return;const p=apPool(),pool=p[apTab]||p.all,slice=pool.slice(apPage*PAGE_SIZE,(apPage+1)*PAGE_SIZE);if(!slice.length)return;const idx=Math.max(0,slice.findIndex(x=>x.id===apSel)),v=slice[idx],k=e.key.toLowerCase();if(k==='a'&&v.status==='review')decide(v.id);else if(k==='j')go('Vídeo',v.id);else if(k==='p'){apSel=slice[(idx+1)%slice.length].id;render()}});
+load();render();setInterval(tick,900);
+</script></body></html>
