@@ -216,7 +216,7 @@ export default function App() {
     <div className="app">
       <header className="top">
         <button className="brand" onClick={() => setPage('Início')}>
-          FRAME / AI
+          AI Hub Workflow
         </button>
         <span className="online">
           {USE_MOCK ? (
@@ -600,7 +600,7 @@ export default function App() {
           )}
 
           <div className="footer">
-            FRAME / AI — Frontend conectado ao contrato /api/v1 (polling de publicações: 30s).
+            AI Hub Workflow — Frontend conectado ao contrato /api/v1 (polling de publicações: 30s).
           </div>
         </main>
       </div>

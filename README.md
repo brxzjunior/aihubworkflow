@@ -1,4 +1,4 @@
-# FRAME / AI — Content Automation Studio
+# AI Hub Workflow — Content Automation Studio
 
 Plataforma de revisão, aprovação e agendamento de vídeos curtos (Instagram / TikTok) gerados com IA.
 
